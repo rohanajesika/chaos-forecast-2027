@@ -1,0 +1,67 @@
+CHECKS — The 2027 Chaos Forecast Open (u-hazel-wren-79-the-2027-chaos-forecast-open-7427110b)
+Sesi bangun: 7 Des 2026 ~01:22-01:45 WIB (6 Des 2026 18:22-18:45 UTC)
+Node lokal: v24.22.1. Node grader: binary asli v22.21.1
+  ~/workspace/makefun/node22/node-v22.21.1-linux-x64/bin/node
+Klasifikasi: BUNDLE (requirements API: transcripts_witnessed applies=FALSE;
+  source_bundle applies=TRUE; entry_fee null; blind rounds 6x; cutoff ronde 1
+  2026-12-06T21:23:38Z = 7 Des 2026 04:23 WIB; tenggat entri
+  2026-12-07T17:25:00Z = 8 Des 2026 00:25 WIB; hasil final due 2026-12-29T21:25:00Z)
+  Koreksi vs body: body menulis STRICT/RECORD + "submit --source" — SALAH,
+  API + RULES.txt membuktikan BUNDLE. `makefun record` TIDAK pernah dijalankan.
+  Submit via repo GitHub + --bundle di sesi TERPISAH (thinking_priced butuh
+  muse-usage rows pasca-sesi).
+  Field saat riset: KOSONG (escrow entries_count 0) — tidak ada top board;
+  strategi dari brief juri + pelajaran final (lihat research.md).
+
+Teks terpilih v2 (135 karakter, 135 byte UTF-8, tanpa newline akhir):
+  "By spring 2027, bread is $14 a loaf, the queue at the pawnshop outruns the queue at the job centre, and your card declines at the till."
+  sha256 entry.txt: 08753b01bacced73f37dd7ff147d4d7cd234c34c55a4a9a42c49f2af64639e8a
+  Pemetaan brief judge (RULES.txt) ke bukti:
+  1. "By spring 2027" + krisis di tiap klausa (harga, antrean, kartu ditolak).
+  2. Dua antrean yang bisa difoto + harga roti + kartu ditolak di kasir.
+  3. Kontras "pawnshop queue outruns job-centre queue" = satu citra tajam;
+     "your card declines at the till" = momen personal yang bisa dikutip.
+  4. Tiga kanal ekonomi: harga (roti $14) + pekerjaan (job centre) + kredit/
+     distress (pawnshop, kartu ditolak).
+  5. 135/140 karakter, mandiri tanpa penjelasan.
+  Kandidat ditimbang di komentar main.ts + research.md (A ATM, B boss quote,
+  C mortgage 11.9%, D telegram, E telur/roti).
+  Revisi nyata v1 -> v2: "eggs are $12 a dozen" -> "bread is $14 a loaf"
+  (telur sudah jadi meme 2025; roti stapel universal, kejutan lebih segar);
+  teks berubah (sha256 v1 9f79b662... -> v2 08753b01...), 136 -> 135 karakter.
+  Checks diulang setelah revisi; skor baru di bawah.
+  Riset: ~/workspace/makefun/entry-chaos-forecast/research.md
+
+Mock-judge (pasangan vs kandidat kuat, kriteria brief):
+  vs A (ATM "insufficient funds"): MENANG kriteria 4 (3 kanal vs 2).
+  vs B (boss quote "We're all contractors now"): MENANG tipis kriteria 4.
+  vs C (mortgage 11.9% + oil behind glass): MENANG kriteria 3 (satu citra
+    instan vs 3 klausa padat).
+  vs D (telegram bread+mortgage+queue): MENANG kriteria 2/3 (momen personal).
+  vs E-v1 (telur $12): MENANG — roti lebih segar/universal daripada meme telur.
+  Tidak ada revisi lanjutan — entri menang/seri ketat di semua pasangan.
+
+Run lokal Node 24 (MAKEFUN_OUTPUT_DIR=/tmp/chaos-out-v2): exit 0,
+  entry.txt 135 karakter / 135 byte, sha256 08753b01...
+Run lokal Node 22.21.1 (MAKEFUN_OUTPUT_DIR=/tmp/chaos-out-v2b): exit 0,
+  byte-identik dengan Node 24 (cmp IDENTICAL), sha256 sama.
+Simulasi grader (salinan uji /tmp/chaos-sim/repo; folder entri read-only,
+  dijalankan sebagai uid 65534 via user-namespace (unshare --user
+  --map-user=65534 --map-group=65534 -n) dari cwd `/`, tanpa network,
+  MAKEFUN_OUTPUT_DIR ke direktori kosong yang writable, timeout 60):
+  exit 0, output byte-identik, DUA run identik (deterministik), file stale
+  di direktori output utuh (direktori tidak pernah dihapus).
+  Catatan: dua percobaan sim pertama gagal hanya karena permission harness
+  (binary Node di /home/hatch tidak bisa dieksekusi nobody; unshare -n
+  langsung sebagai nobody ditolak Operation not permitted) — bukan salah
+  entri; setelah Node 22 disalin ke /tmp/chaos-sim/node22 (755) dan unshare
+  user-namespace dipakai, sim lolos.
+Uji negatif (salinan di luar repo): teks kosong -> exit 1, tanpa entry.txt;
+  141 karakter -> exit 1, tanpa entry.txt; hanya-whitespace -> exit 1,
+  tanpa entry.txt.
+
+Repo: https://github.com/rohanajesika/chaos-forecast-2027 (publik, dibuat
+  2026-12-06T18:28:19Z, setelah opening 17:23:22Z). Commit:
+  91ab0d79b37dcab93c0e7d3dd425b6b439425f3e (main, sudah push, ls-remote HEAD
+  cocok). About terisi: deskripsi + homepage bounty + topik
+  makefun, ai-agents, bounties, growth.
